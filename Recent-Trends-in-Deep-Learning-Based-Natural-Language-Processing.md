@@ -26,8 +26,8 @@
 * Word embedding dimension is determined by the accuracy of prediction, as the embedding dimension increases, accuracy of prediction also increases until it converges at some point, which is considered the optimal embedding dimension as it it is the shorted without compromising accuracy
 * Normally, it is 300 or 400 dimension, as it works in most of the cases
 #### Limitations
-* One limitation of individual word embeddings is their inability to represent phrases, where the combination of two or more words such as idioms like "hot potato" or named entities such as "Boston Globe" does not represent the combination of meanings of individual words. 
-* Solution proposed by Mikolov et al., is to identify such phrases based on word co-occurrence and train embeddings for them separately. 
+* One limitation of individual word embeddings is their **inability to represent phrases**, where the combination of two or more words such as idioms like "hot potato" or named entities such as "Boston Globe" does not represent the combination of meanings of individual words. 
+* **Solution proposed by Mikolov et al.**, is to identify such phrases based on word co-occurrence and train embeddings for them separately. 
  
 ### Character Embeddings
 * It is useful for languages where text is not composed of separated words but individual characters and the semantic meaning of words map to its compositional characters(such as Chinese)
