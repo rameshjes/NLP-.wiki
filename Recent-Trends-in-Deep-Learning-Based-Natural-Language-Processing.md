@@ -110,5 +110,30 @@ learning.
 * * Output gate
 * Hidden state is computed by taking a combination of above three gates.
 
-### Gated Recurrent Units:
-*  
+### Gated Recurrent Units(GRU):
+*  This network has lesser complexity and exhibits **empirically similar performances** to LSTM in most tasks. 
+* Comprises of two gates; **reset and update gate**, and handles the flow of information like an LSTM memory unit
+* Being less complex, GRU can be a more efficient RNN than LSTM. 
+* However, researchers evaluation demonstrated the **superiority of the gated units(LSTM and GRU) over the traditional simple RNN**. But, there is no clear evaluation out of which two gating units(LSTM and GRU) is better
+
+### Applications
+* **RNN for word-level classification**: Many RNNs(bidirectional LSTM) have been used for word-level classification; to determine named entity recognition for each word present in the sentence
+* **RNN for sentence-level classification**
+* * Encoding entire tweets with LSTM, whose hidden state is used for predicting sentiment polarity(where sentiment is positive, negative or neutral)
+* * Similar to CNN, hidden state of an RNN can also be used for semantic matching between texs
+* **RNN for generating language**: Conditioned on textual or visual data, deep LSTMs have been shown to generate reasonable task-specific text in tasks such as machine translation, image captioning, etc. In such cases, the RNN is termed a decoder
+* **Language Modeling**: The objective of language modeling is to capture the statistical relationship among words in a corpus, by learning to predict the next word, given a word. Based on which we will generate text one word at a time.
+
+### Attention Mechanism
+
+
+#### Motivation(What is need of attention mechanism?)
+
+* One **potential problem** that the traditional encoder-decoder(encoder where you learn the info. and decoder where you predict the info.) framework faces is that the encoder at times is forced to encode information which might not be fully relevant to the task at hand. The **problem arises** also if the **input is long or very information-rich** and **selective encoding** is not possible.
+* For example, the task of text summarization can be cast as a sequence-to-sequence learning problem, where the input is the original text and the output is the condensed version. Intuitively, it is unrealistic to expect a fixed-size vector to encode all information in a piece of text whose length can potentially be very long
+* Before Attention mechanism, translation relies on reading a complete sentence and compress all information into a fixed-length vector, as you can imagine, a **sentence with hundreds of words** represented by several words will surely lead to **information loss**, **inadequate translation**, etc.
+* However, **attention partially fixes this problem**. It allows machine translator to look over all the information the original sentence holds, then generate the proper word according to current word it works on and the context. It can even allow translator to zoom in or out (focus on local or global features).
+#### What is Attention?
+* Attention is simply a vector, often the outputs of dense layer using softmax function.
+
+* 
