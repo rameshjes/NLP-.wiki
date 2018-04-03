@@ -124,7 +124,9 @@ learning.
 * **RNN for generating language**: Conditioned on textual or visual data, deep LSTMs have been shown to generate reasonable task-specific text in tasks such as machine translation, image captioning, etc. In such cases, the RNN is termed a decoder
 * **Language Modeling**: The objective of language modeling is to capture the statistical relationship among words in a corpus, by learning to predict the next word, given a word. Based on which we will generate text one word at a time.
 
+
 ### Attention Mechanism
+
 
 
 #### Motivation(What is need of attention mechanism?)
@@ -133,7 +135,23 @@ learning.
 * For example, the task of text summarization can be cast as a sequence-to-sequence learning problem, where the input is the original text and the output is the condensed version. Intuitively, it is unrealistic to expect a fixed-size vector to encode all information in a piece of text whose length can potentially be very long
 * Before Attention mechanism, translation relies on reading a complete sentence and compress all information into a fixed-length vector, as you can imagine, a **sentence with hundreds of words** represented by several words will surely lead to **information loss**, **inadequate translation**, etc.
 * However, **attention partially fixes this problem**. It allows machine translator to look over all the information the original sentence holds, then generate the proper word according to current word it works on and the context. It can even allow translator to zoom in or out (focus on local or global features).
+ ![Encoder Decoder Architecture](https://github.com/rameshjesswani/NLP-/blob/master/encoder_decoder_Arch.png)
+ Source (https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129)
 #### What is Attention?
 * Attention is simply a vector, often the outputs of dense layer using softmax function.
 
-* 
+#### Architecture 
+
+![Attention Mechanism](https://github.com/rameshjesswani/NLP-/blob/master/attention_arch.png)
+source (https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129)
+
+* This mechanism attempts to ease the above problems by allowing the decoder to refer back to the input sequence
+* Specifically during decoding, in addition to the last hidden state and generated token, the decoder is also conditioned on a “context” vector calculated based on the input hidden state sequence.
+
+* **State of the art**: 
+* * Bahdanau et al. first applied the attention mechanism to **machine translation**, which improved the performance especially for long sequences
+* * A similar approach was applied to the task of **summarization** by Rush et al. where each output word in the summary was conditioned on the input sentence through an attention mechanism.
+* * In **image captioning**, Xu et al. conditioned the LSTM decoder on different parts of the input image during each decoding step. Attention signal was determined by the previous hidden state and CNN features.
+
+## Recursive Network
+(to be continued)
