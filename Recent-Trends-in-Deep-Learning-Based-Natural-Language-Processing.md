@@ -37,7 +37,7 @@
 * These abstract/useful/informative features are used for NLP tasks such as sentiment analysis, summarization, machine translation, and question answering(QA).
 * CNNs have the ability to extract salient n-gram features from the input sentence to create an informative latent semantic representation of the sentence for downstream tasks.
 
-![CNN_text](https://github.com/rameshjesswani/NLP-/blob/master/CNN_text.png)
+![CNN_text](https://github.com/rameshjesswani/NLP-/blob/master/images/CNN_text.png)
 
 * First a given sentence is converted into vectors using word2vec, now we have to matrix of words in sentence
 * Then we apply convolution layer that consist of filters/kernals, to extract the features from the words.
@@ -47,7 +47,7 @@
 * **Two main Paradigms**:
 * * **Context Window Modeling**:
 
-![Window_approach](https://github.com/rameshjesswani/NLP-/blob/master/window_approach.png)
+![Window_approach](https://github.com/rameshjesswani/NLP-/blob/master/images/window_approach.png)
 * * * Image taken from [Natural Language Processing(Almost) from Scrath](http://www.jmlr.org/papers/volume12/collobert11a/collobert11a.pdf)
 * * *   However,  many  NLP  tasks,  such  as  NER, POS  tagging,  and  SRL,  require  word-based  predictions.  To adapt CNNs for such tasks, a window approach is used, which assumes  that  the  tag  of  a  word  primarily  depends  on  its neighboring words
 * * * For each word, thus, a fixed-size window surrounding  itself  is  assumed  and  the  sub-sentence  ranging within the window is considered.
@@ -62,7 +62,7 @@
 * * * Word  embeddings  can  be  initialized  randomly  or  pre-trained  on  a  large  unlabeled  corpora
 * * *  This combination of convolution layer followed by max pooling is often stacked to create deep CNN networks.
 * * * These sequential convolutions  help  in  improved  mining  of  the  sentence  to grasp a truly abstract representations comprising rich semantic information
-![sentence_approach](https://github.com/rameshjesswani/NLP-/blob/master/sent_approach_nw.png)
+![sentence_approach](https://github.com/rameshjesswani/NLP-/blob/master/images/sent_approach_nw.png)
 
 ### Applications of CNN in NLP
 
@@ -92,7 +92,7 @@ learning.
 
 ### Simple RNN 
 
-![Simple RNN Network](https://github.com/rameshjesswani/NLP-/blob/master/Simple_RNN.png)
+![Simple RNN Network](https://github.com/rameshjesswani/NLP-/blob/master/images/Simple_RNN.png)
 
 * Hidden state of the RNN is typically considered as network's memory element that accumulates information from other time steps. 
 
@@ -135,14 +135,17 @@ learning.
 * For example, the task of text summarization can be cast as a sequence-to-sequence learning problem, where the input is the original text and the output is the condensed version. Intuitively, it is unrealistic to expect a fixed-size vector to encode all information in a piece of text whose length can potentially be very long
 * Before Attention mechanism, translation relies on reading a complete sentence and compress all information into a fixed-length vector, as you can imagine, a **sentence with hundreds of words** represented by several words will surely lead to **information loss**, **inadequate translation**, etc.
 * However, **attention partially fixes this problem**. It allows machine translator to look over all the information the original sentence holds, then generate the proper word according to current word it works on and the context. It can even allow translator to zoom in or out (focus on local or global features).
- ![Encoder Decoder Architecture](https://github.com/rameshjesswani/NLP-/blob/master/encoder_decoder_Arch.png)
+
+ ![Encoder Decoder Architecture](https://github.com/rameshjesswani/NLP-/blob/master/images/encoder_decoder_Arch.png)
+
  Source (https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129)
 #### What is Attention?
 * Attention is simply a vector, often the outputs of dense layer using softmax function.
 
 #### Architecture 
 
-![Attention Mechanism](https://github.com/rameshjesswani/NLP-/blob/master/attention_arch.png)
+![Attention Mechanism](https://github.com/rameshjesswani/NLP-/blob/master/images/attention_arch.png)
+
 source (https://medium.com/@Synced/a-brief-overview-of-attention-mechanism-13c578ba9129)
 
 * This mechanism attempts to ease the above problems by allowing the decoder to refer back to the input sequence
